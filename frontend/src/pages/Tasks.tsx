@@ -16,13 +16,13 @@ function Tasks() {
     // New Task
     const [newTask, setNewTask] = useState("");
 
-    // New Task Priority
+    // Priority
     const [newPriority, setNewPriority] = useState("Medium");
 
-    // New Task Due Date
+    // Due Date
     const [newDueDate, setNewDueDate] = useState("");
 
-    // New Task Category
+    // Category
     const [newCategory, setNewCategory] = useState("Study");
 
     // Edit Task
@@ -32,7 +32,7 @@ function Tasks() {
     // Search
     const [search, setSearch] = useState("");
 
-    // Status Filter
+    // Filter
     const [filter, setFilter] = useState("All");
 
     // Sorting
@@ -68,7 +68,6 @@ function Tasks() {
 
     // Start Editing
     function startEditing(id: number, title: string) {
-
         setEditingId(id);
         setEditedTitle(title);
     }
@@ -91,7 +90,6 @@ function Tasks() {
 
     // Cancel Editing
     function cancelEditing() {
-
         setEditingId(null);
         setEditedTitle("");
     }
@@ -112,12 +110,10 @@ function Tasks() {
     // Sort Tasks
     const sortedTasks = [...filteredTasks].sort((a, b) => {
 
-        // Sort by Name
         if (sortBy === "name") {
             return a.title.localeCompare(b.title);
         }
 
-        // Sort by Priority
         if (sortBy === "priority") {
 
             const priorityOrder: Record<string, number> = {
@@ -129,10 +125,8 @@ function Tasks() {
             return priorityOrder[a.priority] - priorityOrder[b.priority];
         }
 
-        // Sort by Due Date
         if (sortBy === "date") {
 
-            // Tasks without dates go last
             if (!a.dueDate) return 1;
             if (!b.dueDate) return -1;
 
@@ -187,7 +181,7 @@ function Tasks() {
 
             <div className="sort-section">
 
-                <label>Sort Tasks: </label>
+                <label>Sort Tasks:</label>
 
                 <select
                     value={sortBy}
@@ -208,9 +202,10 @@ function Tasks() {
 
             {/* Add Task Form */}
 
-            <form onSubmit={handleSubmit}>
-
-                {/* Task Name */}
+            <form
+                className="add-task-section"
+                onSubmit={handleSubmit}
+            >
 
                 <input
                     type="text"
@@ -218,8 +213,6 @@ function Tasks() {
                     value={newTask}
                     onChange={(e) => setNewTask(e.target.value)}
                 />
-
-                {/* Priority */}
 
                 <select
                     value={newPriority}
@@ -230,16 +223,12 @@ function Tasks() {
                     <option value="Low">Low</option>
                 </select>
 
-                {/* Due Date */}
-
                 <input
                     type="date"
                     value={newDueDate}
                     min={new Date().toLocaleDateString("en-CA")}
                     onChange={(e) => setNewDueDate(e.target.value)}
                 />
-
-                {/* Category */}
 
                 <select
                     value={newCategory}
@@ -306,19 +295,11 @@ function Tasks() {
 
                         )}
 
-                        {/* Priority */}
-
                         <p>Priority: {task.priority}</p>
-
-                        {/* Due Date */}
 
                         <p>Due Date: {task.dueDate || "Not set"}</p>
 
-                        {/* Category */}
-
                         <p>Category: {task.category || "Other"}</p>
-
-                        {/* Status */}
 
                         <p>Status:</p>
 
