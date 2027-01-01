@@ -1,48 +1,46 @@
 import {
-    Controller,
-    Get,
-    Post,
-    Put,
-    Delete,
     Body,
+    Controller,
+    Delete,
+    Get,
     Param,
     ParseIntPipe,
+    Post,
+    Put,
 } from '@nestjs/common';
 
 import { TasksService } from './tasks.service';
-import { Task } from './task.entity';
+import { CreateTaskDto } from './dto/create-task.dto';
+import { UpdateTaskDto } from './dto/update-task.dto';
 
 @Controller('tasks')
 export class TasksController {
+    constructor(private readonly tasksService: TasksService) {}
 
-    constructor(private tasksService: TasksService) {}
-
-    // GET /tasks
+    // Get all tasks
     @Get()
-    findAll(): Promise<Task[]> {
+    findAll() {
         return this.tasksService.findAll();
     }
 
-    // POST /tasks
+    // Create a new task
     @Post()
-    create(@Body() taskData: Partial<Task>): Promise<Task> {
-        return this.tasksService.create(taskData);
+    create(@Body() createTaskDto: CreateTaskDto) {
+        return this.tasksService.create(createTaskDto);
     }
 
-    // PUT /tasks/:id
+    // Update an existing task
     @Put(':id')
     update(
         @Param('id', ParseIntPipe) id: number,
-        @Body() taskData: Partial<Task>,
-    ): Promise<Task> {
-        return this.tasksService.update(id, taskData);
+        @Body() updateTaskDto: UpdateTaskDto,
+    ) {
+        return this.tasksService.update(id, updateTaskDto);
     }
 
-    // DELETE /tasks/:id
+    // Delete a task
     @Delete(':id')
-    remove(
-        @Param('id', ParseIntPipe) id: number,
-    ): Promise<{ message: string }> {
+    remove(@Param('id', ParseIntPipe) id: number) {
         return this.tasksService.remove(id);
     }
 }

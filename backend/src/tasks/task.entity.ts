@@ -2,7 +2,7 @@ import {
     Entity,
     PrimaryGeneratedColumn,
     Column,
-    CreateDateColumn
+    CreateDateColumn,
 } from 'typeorm';
 
 @Entity('tasks')
@@ -20,8 +20,11 @@ export class Task {
     @Column({ default: 'Pending' })
     status: string;
 
-    @Column({ nullable: true })
-    dueDate: string;
+    @Column({
+        type: 'varchar',
+        nullable: true,
+    })
+    dueDate: string | null;
 
     @Column({ default: 'Other' })
     category: string;

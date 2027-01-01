@@ -1,53 +1,95 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+    Injectable,
+    NotFoundException,
+    InternalServerErrorException,
+    HttpException,
+} from '@nestjs/common';
+
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
 import { Task } from './task.entity';
+import { CreateTaskDto } from './dto/create-task.dto';
+import { UpdateTaskDto } from './dto/update-task.dto';
 
 @Injectable()
 export class TasksService {
-
     constructor(
         @InjectRepository(Task)
-        private taskRepository: Repository<Task>,
+        private readonly taskRepository: Repository<Task>,
     ) {}
 
-    // GET: Get all tasks
+    // Handle database errors
+    private handleDatabaseError(error: unknown): never {
+        if (error instanceof HttpException) {
+            throw error;
+        }
+
+        throw new InternalServerErrorException(
+            'Something went wrong while processing your request.',
+        );
+    }
+
+    // Get all tasks
     async findAll(): Promise<Task[]> {
-        return this.taskRepository.find();
-    }
-
-    // POST: Create a task
-    async create(taskData: Partial<Task>): Promise<Task> {
-        const task = this.taskRepository.create(taskData);
-        return this.taskRepository.save(task);
-    }
-
-    // PUT: Update a task
-    async update(id: number, taskData: Partial<Task>): Promise<Task> {
-
-        const task = await this.taskRepository.findOneBy({ id });
-
-        if (!task) {
-            throw new NotFoundException(`Task with ID ${id} not found`);
+        try {
+            return await this.taskRepository.find();
+        } catch (error) {
+            this.handleDatabaseError(error);
         }
-
-        Object.assign(task, taskData);
-
-        return this.taskRepository.save(task);
     }
 
-    // DELETE: Delete a task
-    async remove(id: number): Promise<{ message: string }> {
+    // Create a task
+    async create(createTaskDto: CreateTaskDto): Promise<Task> {
+        try {
+            const task = this.taskRepository.create(createTaskDto);
 
-        const task = await this.taskRepository.findOneBy({ id });
-
-        if (!task) {
-            throw new NotFoundException(`Task with ID ${id} not found`);
+            return await this.taskRepository.save(task);
+        } catch (error) {
+            this.handleDatabaseError(error);
         }
+    }
 
-        await this.taskRepository.remove(task);
+    // Update a task
+    async update(
+        id: number,
+        updateTaskDto: UpdateTaskDto,
+    ): Promise<Task> {
+        try {
+            const task = await this.taskRepository.findOneBy({ id });
 
-        return { message: 'Task deleted successfully' };
+            if (!task) {
+                throw new NotFoundException(
+                    `Task with ID ${id} not found`,
+                );
+            }
+
+            Object.assign(task, updateTaskDto);
+
+            return await this.taskRepository.save(task);
+        } catch (error) {
+            this.handleDatabaseError(error);
+        }
+    }
+
+    // Delete a task
+    async remove(id: number) {
+        try {
+            const task = await this.taskRepository.findOneBy({ id });
+
+            if (!task) {
+                throw new NotFoundException(
+                    `Task with ID ${id} not found`,
+                );
+            }
+
+            await this.taskRepository.remove(task);
+
+            return {
+                message: `Task with ID ${id} deleted successfully`,
+            };
+        } catch (error) {
+            this.handleDatabaseError(error);
+        }
     }
 }

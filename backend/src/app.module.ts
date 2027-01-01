@@ -1,6 +1,11 @@
 import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import {
+    ThrottlerModule,
+    ThrottlerGuard,
+} from '@nestjs/throttler';
 
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
@@ -10,10 +15,12 @@ import { TasksModule } from './tasks/tasks.module';
 
 @Module({
     imports: [
+        // Environment configuration
         ConfigModule.forRoot({
             isGlobal: true,
         }),
 
+        // Database configuration
         TypeOrmModule.forRootAsync({
             inject: [ConfigService],
 
@@ -29,7 +36,7 @@ import { TasksModule } from './tasks/tasks.module';
 
                 entities: [Task],
 
-                synchronize: true,
+                synchronize: config.get<string>('DB_SYNCHRONIZE') === 'true',
 
                 ssl: {
                     ca: readFileSync(
@@ -40,7 +47,24 @@ import { TasksModule } from './tasks/tasks.module';
             }),
         }),
 
+        // API rate limiting configuration
+        ThrottlerModule.forRoot([
+            {
+                ttl: 60000,
+                limit: 100,
+            },
+        ]),
+
+        // Tasks module
         TasksModule,
+    ],
+
+    // Apply rate limiting globally
+    providers: [
+        {
+            provide: APP_GUARD,
+            useClass: ThrottlerGuard,
+        },
     ],
 })
 export class AppModule {}
