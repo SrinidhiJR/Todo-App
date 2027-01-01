@@ -1,4 +1,5 @@
 import { Transform } from 'class-transformer';
+
 import {
     IsDateString,
     IsIn,
@@ -9,6 +10,7 @@ import {
 } from 'class-validator';
 
 export class UpdateTaskDto {
+
     @IsOptional()
     @Transform(({ value }) =>
         typeof value === 'string' ? value.trim() : value
@@ -33,4 +35,4 @@ export class UpdateTaskDto {
     @IsOptional()
     @IsIn(['Study', 'Work', 'Personal', 'Other'])
     category?: string;
-}git status
+}
