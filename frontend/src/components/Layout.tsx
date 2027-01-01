@@ -31,13 +31,14 @@ export interface TaskContext {
     updateStatus: (id: number, newStatus: string) => void;
 }
 
-const API_URL = "http://localhost:3000/tasks";
+// API URL
+const API_URL = import.meta.env.VITE_API_URL || "https://todoflow-backend-sdkc.onrender.com";
 
 function Layout() {
 
     const [tasks, setTasks] = useState<Task[]>([]);
 
-    // Fetch tasks from MySQL through NestJS
+    // Fetch Tasks
     useEffect(() => {
 
         async function fetchTasks() {
