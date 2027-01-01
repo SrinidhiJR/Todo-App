@@ -358,6 +358,111 @@ select {
 }
 
 /* =====================================
+   EMPTY STATE
+===================================== */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+.empty-state-icon {
+    font-size: 28px;
+    margin-bottom: 2px;
+}
+
+.empty-state h2 {
+    margin: 0 0 5px;
+}
+
+.empty-state p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+.empty-state-button {
+    margin-top: 10px;
+    padding: 12px 22px;
+}
+
+/* =====================================
+   TASK COUNT CARD
+===================================== */
+
+.task-count-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 25px;
+    margin: 25px 0;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    border: 1px solid #c7d2fe;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.08);
+}
+
+.task-count-card h2 {
+    margin: 0;
+    font-size: 32px;
+    color: #4f46e5;
+}
+
+.task-count-card p {
+    margin: 0;
+    padding-top: 5px;
+    color: #312e81;
+    font-size: 16px;
+}
+
+/* =====================================
+   SETTINGS
+===================================== */
+
+.settings-card {
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    border: 1px solid #c7d2fe;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.08);
+}
+
+.settings-card h2 {
+    color: #312e81;
+}
+
+.settings-card button {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.settings-card button:hover {
+    background: linear-gradient(135deg, #4338ca, #6d28d9);
+}
+
+.settings-card input:not([type="checkbox"]) {
+    background: white;
+    color: #334155;
+    border: 1px solid #c7d2fe;
+    border-radius: 9px;
+    padding: 12px;
+}
+
+.settings-switch input:checked {
+    accent-color: #4f46e5;
+}
+
+/* =====================================
    RESPONSIVE DESIGN
 ===================================== */
 
@@ -451,5 +556,543 @@ select {
 
     .add-task-section {
         padding: 16px;
+    }
+}
+
+/* =====================================
+   TASKFLOW DARK THEME
+   NAVY + PURPLE + CYAN + CORAL
+===================================== */
+
+body.dark-mode {
+    background: #080b18 !important;
+    color: #f8fafc;
+}
+
+/* Main Application */
+
+body.dark-mode .app {
+    background: #080b18;
+    color: #f8fafc;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .main-content {
+    background: #080b18;
+    color: #f8fafc;
+}
+
+/* Headings */
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+    color: #f8fafc;
+}
+
+/* =====================================
+   DARK SIDEBAR
+===================================== */
+
+body.dark-mode .sidebar {
+    background: linear-gradient(
+        160deg,
+        #11172a,
+        #312e81,
+        #6d28d9
+    );
+
+    border: 1px solid rgba(139, 92, 246, 0.35);
+
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.15);
+}
+
+body.dark-mode .sidebar a {
+    color: #cbd5e1;
+}
+
+body.dark-mode .sidebar a:hover {
+    background: rgba(34, 211, 238, 0.15);
+    color: #22d3ee;
+}
+
+body.dark-mode .sidebar a.active {
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+}
+
+/* =====================================
+   DARK SEARCH
+===================================== */
+
+body.dark-mode .search-section input {
+    background: #11172a;
+    color: #f8fafc;
+    border: 1px solid #334155;
+}
+
+body.dark-mode .search-section input::placeholder {
+    color: #94a3b8;
+}
+
+body.dark-mode .search-section input:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+/* =====================================
+   DARK FILTER BUTTONS
+===================================== */
+
+body.dark-mode .filter-section button {
+    background: #19223b;
+    color: #c4b5fd;
+    border: 1px solid #5145a8;
+    box-shadow: none;
+}
+
+body.dark-mode .filter-section button:hover {
+    background: #312e81;
+    color: #ffffff;
+    border-color: #8b5cf6;
+}
+
+/* =====================================
+   DARK SORTING
+===================================== */
+
+body.dark-mode .sort-section label {
+    color: #a5b0c5;
+}
+
+body.dark-mode select,
+body.dark-mode .sort-section select {
+    background: #11172a;
+    color: #f8fafc;
+    border: 1px solid #475569;
+}
+
+body.dark-mode select:focus {
+    outline: none;
+    border-color: #22d3ee;
+}
+
+body.dark-mode select option {
+    background: #11172a;
+    color: #f8fafc;
+}
+
+/* =====================================
+   DARK ADD TASK FORM
+===================================== */
+
+body.dark-mode .add-task-section {
+    background: linear-gradient(
+        135deg,
+        #19223b,
+        #252044,
+        #123047
+    );
+
+    border: 1px solid #5145a8;
+
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.08);
+}
+
+body.dark-mode .add-task-section input,
+body.dark-mode .add-task-section select {
+    background: #080b18;
+    color: #f8fafc;
+    border: 1px solid #475569;
+}
+
+body.dark-mode .add-task-section input::placeholder {
+    color: #94a3b8;
+}
+
+body.dark-mode .add-task-section input:focus,
+body.dark-mode .add-task-section select:focus {
+    border-color: #22d3ee;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+}
+
+/* =====================================
+   DARK TASK CARDS
+===================================== */
+
+body.dark-mode .task-card {
+    background: linear-gradient(
+        135deg,
+        #11172a,
+        #19223b,
+        #252044
+    );
+
+    border: 1px solid #334155;
+    color: #f8fafc;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .task-card:hover {
+    border-color: #8b5cf6;
+
+    box-shadow:
+        0 12px 30px rgba(139, 92, 246, 0.15),
+        0 0 12px rgba(34, 211, 238, 0.05);
+}
+
+body.dark-mode .task-card h3 {
+    color: #c4b5fd;
+}
+
+body.dark-mode .task-card p {
+    color: #a5b0c5;
+}
+
+/* =====================================
+   DARK DASHBOARD STATISTICS
+===================================== */
+
+body.dark-mode .dashboard-stats > div {
+    background: linear-gradient(
+        135deg,
+        #19223b,
+        #312e81
+    );
+
+    border: 1px solid #5145a8;
+    color: #f8fafc;
+}
+
+body.dark-mode .dashboard-stats > div:nth-child(2) {
+    background: linear-gradient(
+        135deg,
+        #123047,
+        #164e63
+    );
+
+    border-color: #0891b2;
+}
+
+body.dark-mode .dashboard-stats > div:nth-child(3) {
+    background: linear-gradient(
+        135deg,
+        #3b1d35,
+        #7f1d4e
+    );
+
+    border-color: #be185d;
+}
+
+body.dark-mode .dashboard-stats > div:nth-child(4) {
+    background: linear-gradient(
+        135deg,
+        #143c32,
+        #14532d
+    );
+
+    border-color: #16a34a;
+}
+
+body.dark-mode .dashboard-stats > div:hover {
+    transform: translateY(-5px);
+}
+
+/* =====================================
+   DARK PROGRESS SECTION
+===================================== */
+
+body.dark-mode .progress-section {
+    background: linear-gradient(
+        135deg,
+        #11172a,
+        #19223b
+    );
+
+    border: 1px solid #334155;
+    color: #f8fafc;
+}
+
+body.dark-mode .progress-bar {
+    background: #334155;
+}
+
+body.dark-mode .progress-fill {
+    background: linear-gradient(
+        90deg,
+        #8b5cf6,
+        #22d3ee,
+        #06b6d4
+    );
+}
+
+/* =====================================
+   DARK EMPTY STATE
+===================================== */
+
+body.dark-mode .empty-state {
+    background: linear-gradient(
+        135deg,
+        #19223b,
+        #252044
+    );
+
+    border: 1px solid #5145a8;
+}
+
+body.dark-mode .empty-state h2 {
+    color: #c4b5fd;
+}
+
+body.dark-mode .empty-state p {
+    color: #a5b0c5;
+}
+
+body.dark-mode .empty-state-icon {
+    color: #22d3ee;
+}
+
+/* =====================================
+   DARK TASK COUNT CARD
+===================================== */
+
+body.dark-mode .task-count-card {
+    background: linear-gradient(
+        135deg,
+        #312e81,
+        #6d28d9,
+        #4338ca
+    );
+
+    border: 1px solid #8b5cf6;
+
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.15);
+}
+
+body.dark-mode .task-count-card h2 {
+    color: #ffffff;
+}
+
+body.dark-mode .task-count-card p {
+    color: #e0e7ff;
+}
+
+/* =====================================
+   DARK SETTINGS
+===================================== */
+
+body.dark-mode .settings-card {
+    background: linear-gradient(
+        135deg,
+        #19223b,
+        #312e81,
+        #252044
+    );
+
+    border: 1px solid #5145a8;
+}
+
+body.dark-mode .settings-card h2 {
+    color: #c4b5fd;
+}
+
+body.dark-mode .settings-card h3 {
+    color: #22d3ee;
+}
+
+body.dark-mode .settings-card p,
+body.dark-mode .settings-item p {
+    color: #a5b0c5;
+}
+
+body.dark-mode .settings-card input:not([type="checkbox"]) {
+    background: #080b18;
+    color: #f8fafc;
+    border: 1px solid #475569;
+}
+
+body.dark-mode .settings-switch input:checked {
+    accent-color: #8b5cf6;
+}
+
+/* =====================================
+   COLOURFUL TASK STATUS
+===================================== */
+
+body.dark-mode .task-status.pending {
+    background: #78350f;
+    color: #fde68a;
+    border: 1px solid #d97706;
+    border-radius: 20px;
+    padding: 5px 12px;
+}
+
+body.dark-mode .task-status.in-progress {
+    background: #164e63;
+    color: #67e8f9;
+    border: 1px solid #0891b2;
+    border-radius: 20px;
+    padding: 5px 12px;
+}
+
+body.dark-mode .task-status.completed {
+    background: #14532d;
+    color: #86efac;
+    border: 1px solid #16a34a;
+    border-radius: 20px;
+    padding: 5px 12px;
+}
+
+/* =====================================
+   DARK BUTTON COLOURS
+===================================== */
+
+/* Primary Buttons */
+
+body.dark-mode button {
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6d28d9
+    );
+
+    color: #ffffff;
+    border: 1px solid #a78bfa;
+
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
+}
+
+body.dark-mode button:hover {
+    background: linear-gradient(
+        135deg,
+        #a78bfa,
+        #7c3aed
+    );
+
+    box-shadow: 0 7px 18px rgba(139, 92, 246, 0.3);
+}
+
+/* Filter Buttons */
+
+body.dark-mode .filter-section button {
+    background: #19223b;
+    color: #c4b5fd;
+    border: 1px solid #5145a8;
+    box-shadow: none;
+}
+
+body.dark-mode .filter-section button:hover {
+    background: #4338ca;
+    color: white;
+}
+
+/* Delete Buttons */
+
+body.dark-mode .task-card .delete-button {
+    background: linear-gradient(
+        135deg,
+        #ef4444,
+        #be123c
+    );
+
+    border: 1px solid #fb7185;
+    color: white;
+}
+
+body.dark-mode .task-card .delete-button:hover {
+    background: linear-gradient(
+        135deg,
+        #fb7185,
+        #e11d48
+    );
+}
+
+/* Settings Buttons */
+
+body.dark-mode .settings-card button {
+    background: linear-gradient(
+        135deg,
+        #0891b2,
+        #0e7490
+    );
+
+    border: 1px solid #22d3ee;
+    color: white;
+}
+
+body.dark-mode .settings-card button:hover {
+    background: linear-gradient(
+        135deg,
+        #06b6d4,
+        #0891b2
+    );
+}
+
+/* Empty State Buttons */
+
+body.dark-mode .empty-state-button {
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6d28d9
+    );
+
+    border: 1px solid #a78bfa;
+    color: white;
+}
+
+/* Disabled Buttons */
+
+body.dark-mode button:disabled {
+    background: #334155;
+    color: #94a3b8;
+    border: 1px solid #475569;
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* =====================================
+   DARK DATE INPUT
+===================================== */
+
+body.dark-mode input[type="date"] {
+    background-color: #080b18;
+    color: #ffffff;
+    color-scheme: dark;
+    border: 1px solid #475569;
+}
+
+body.dark-mode input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: brightness(0) invert(1);
+    opacity: 1;
+    cursor: pointer;
+}
+
+/* =====================================
+   DARK INPUT FOCUS
+===================================== */
+
+body.dark-mode input:focus,
+body.dark-mode select:focus {
+    outline: none;
+    border-color: #22d3ee;
+}
+
+/* =====================================
+   RESPONSIVE DARK MODE
+===================================== */
+
+@media (max-width: 768px) {
+    body.dark-mode .sidebar {
+        background: linear-gradient(
+            135deg,
+            #11172a,
+            #312e81,
+            #6d28d9
+        );
     }
 }

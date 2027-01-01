@@ -3,10 +3,12 @@ import { NavLink } from "react-router";
 function Sidebar() {
     return (
         <aside className="sidebar">
+
             <h2>TaskFlow</h2>
 
             <nav>
                 <ul>
+
                     <li>
                         <NavLink to="/" end>
                             Dashboard
@@ -36,8 +38,10 @@ function Sidebar() {
                             Settings
                         </NavLink>
                     </li>
+
                 </ul>
             </nav>
+
         </aside>
     );
 }

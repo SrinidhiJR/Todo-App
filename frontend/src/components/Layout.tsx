@@ -1,9 +1,12 @@
 import { useState, useEffect } from "react";
+import { Outlet } from "react-router";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
-import { Outlet } from "react-router";
 
-// Task Interface
+// =================================
+// TASK INTERFACE
+// =================================
+
 export interface Task {
     id: number;
     title: string;
@@ -13,7 +16,10 @@ export interface Task {
     category: string;
 }
 
-// Task Context Interface
+// =================================
+// TASK CONTEXT INTERFACE
+// =================================
+
 export interface TaskContext {
     tasks: Task[];
 
@@ -22,63 +28,90 @@ export interface TaskContext {
         priority: string,
         dueDate: string,
         category: string
-    ) => void;
+    ) => Promise<boolean>;
 
     editTask: (id: number, newTitle: string) => void;
 
     deleteTask: (id: number) => void;
 
     updateStatus: (id: number, newStatus: string) => void;
+
+    totalTasks: number;
+    completedTasks: number;
+    pendingTasks: number;
+    inProgressTasks: number;
+    progressPercentage: number;
 }
 
-// API URL
-const API_URL = import.meta.env.VITE_API_URL || "https://todoflow-backend-sdkc.onrender.com";
+// =================================
+// BACKEND API URL
+// =================================
+
+const API_BASE_URL = (
+    import.meta.env.VITE_API_URL ||
+    "https://todoflow-backend-sdkc.onrender.com"
+).replace(/\/+$/, "");
+
+const API_URL = API_BASE_URL.endsWith("/tasks")
+    ? API_BASE_URL
+    : `${API_BASE_URL}/tasks`;
+
+// =================================
+// LAYOUT COMPONENT
+// =================================
 
 function Layout() {
 
     const [tasks, setTasks] = useState<Task[]>([]);
 
-    // Fetch Tasks
+    // =================================
+    // FETCH TASKS
+    // =================================
+
     useEffect(() => {
 
-        async function fetchTasks() {
+        const fetchTasks = async () => {
 
             try {
 
                 const response = await fetch(API_URL);
 
                 if (!response.ok) {
-                    throw new Error("Failed to fetch tasks");
+                    throw new Error(
+                        `Failed to fetch tasks: ${response.status}`
+                    );
                 }
 
-                const data = await response.json();
+                const data: Task[] = await response.json();
 
-                setTasks(
-                    data.map((task: Task) => ({
-                        ...task,
-                        dueDate: task.dueDate || "",
-                        category: task.category || "Other"
-                    }))
-                );
+                if (!Array.isArray(data)) {
+                    throw new Error("Invalid task data received");
+                }
+
+                setTasks(data);
 
             } catch (error) {
 
                 console.error("Error fetching tasks:", error);
 
             }
-        }
+
+        };
 
         fetchTasks();
 
     }, []);
 
-    // Add Task
-    async function addTask(
+    // =================================
+    // ADD TASK
+    // =================================
+
+    const addTask = async (
         title: string,
         priority: string,
         dueDate: string,
         category: string
-    ) {
+    ): Promise<boolean> => {
 
         try {
 
@@ -87,45 +120,60 @@ function Layout() {
                 method: "POST",
 
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
                 },
 
                 body: JSON.stringify({
                     title,
                     priority,
-                    status: "Pending",
                     dueDate,
-                    category
-                })
+                    category,
+                    status: "Pending",
+                }),
 
             });
 
             if (!response.ok) {
-                throw new Error("Failed to add task");
+
+                const errorMessage = await response.text();
+
+                throw new Error(
+                    errorMessage || `Failed to add task: ${response.status}`
+                );
+
             }
 
-            const newTask = await response.json();
+            const newTask: Task = await response.json();
+
+            if (!newTask.id) {
+                throw new Error("Invalid task response from server");
+            }
 
             setTasks((previousTasks) => [
                 ...previousTasks,
-                {
-                    ...newTask,
-                    dueDate: newTask.dueDate || "",
-                    category: newTask.category || "Other"
-                }
+                newTask,
             ]);
+
+            return true;
 
         } catch (error) {
 
             console.error("Error adding task:", error);
 
-            alert("Unable to add task. Please try again.");
+            return false;
 
         }
-    }
 
-    // Edit Task
-    async function editTask(id: number, newTitle: string) {
+    };
+
+    // =================================
+    // EDIT TASK
+    // =================================
+
+    const editTask = async (
+        id: number,
+        newTitle: string
+    ) => {
 
         try {
 
@@ -134,29 +182,23 @@ function Layout() {
                 method: "PUT",
 
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
                 },
 
                 body: JSON.stringify({
-                    title: newTitle
-                })
+                    title: newTitle,
+                }),
 
             });
 
             if (!response.ok) {
-                throw new Error("Failed to update task");
+                throw new Error("Failed to edit task");
             }
-
-            const updatedTask = await response.json();
 
             setTasks((previousTasks) =>
                 previousTasks.map((task) =>
                     task.id === id
-                        ? {
-                            ...updatedTask,
-                            dueDate: updatedTask.dueDate || "",
-                            category: updatedTask.category || "Other"
-                        }
+                        ? { ...task, title: newTitle }
                         : task
                 )
             );
@@ -165,19 +207,21 @@ function Layout() {
 
             console.error("Error editing task:", error);
 
-            alert("Unable to edit task.");
-
         }
-    }
 
-    // Delete Task
-    async function deleteTask(id: number) {
+    };
+
+    // =================================
+    // DELETE TASK
+    // =================================
+
+    const deleteTask = async (id: number) => {
 
         try {
 
             const response = await fetch(`${API_URL}/${id}`, {
 
-                method: "DELETE"
+                method: "DELETE",
 
             });
 
@@ -186,20 +230,27 @@ function Layout() {
             }
 
             setTasks((previousTasks) =>
-                previousTasks.filter((task) => task.id !== id)
+                previousTasks.filter(
+                    (task) => task.id !== id
+                )
             );
 
         } catch (error) {
 
             console.error("Error deleting task:", error);
 
-            alert("Unable to delete task.");
-
         }
-    }
 
-    // Update Task Status
-    async function updateStatus(id: number, newStatus: string) {
+    };
+
+    // =================================
+    // UPDATE TASK STATUS
+    // =================================
+
+    const updateStatus = async (
+        id: number,
+        newStatus: string
+    ) => {
 
         try {
 
@@ -208,41 +259,63 @@ function Layout() {
                 method: "PUT",
 
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
                 },
 
                 body: JSON.stringify({
-                    status: newStatus
-                })
+                    status: newStatus,
+                }),
 
             });
 
             if (!response.ok) {
-                throw new Error("Failed to update status");
+                throw new Error("Failed to update task status");
             }
-
-            const updatedTask = await response.json();
 
             setTasks((previousTasks) =>
                 previousTasks.map((task) =>
                     task.id === id
-                        ? {
-                            ...updatedTask,
-                            dueDate: updatedTask.dueDate || "",
-                            category: updatedTask.category || "Other"
-                        }
+                        ? { ...task, status: newStatus }
                         : task
                 )
             );
 
         } catch (error) {
 
-            console.error("Error updating status:", error);
-
-            alert("Unable to update task status.");
+            console.error("Error updating task status:", error);
 
         }
-    }
+
+    };
+
+    // =================================
+    // TASK STATISTICS
+    // =================================
+
+    const totalTasks = tasks.length;
+
+    const completedTasks = tasks.filter(
+        (task) => task.status === "Completed"
+    ).length;
+
+    const pendingTasks = tasks.filter(
+        (task) => task.status === "Pending"
+    ).length;
+
+    const inProgressTasks = tasks.filter(
+        (task) => task.status === "In Progress"
+    ).length;
+
+    const progressPercentage =
+        totalTasks === 0
+            ? 0
+            : Math.round(
+                (completedTasks / totalTasks) * 100
+            );
+
+    // =================================
+    // RETURN
+    // =================================
 
     return (
 
@@ -250,24 +323,42 @@ function Layout() {
 
             <Sidebar />
 
-            <main className="main-content">
+            <div className="main-content">
 
                 <Header />
 
                 <Outlet
                     context={{
+
                         tasks,
+
                         addTask,
+
                         editTask,
+
                         deleteTask,
-                        updateStatus
+
+                        updateStatus,
+
+                        totalTasks,
+
+                        completedTasks,
+
+                        pendingTasks,
+
+                        inProgressTasks,
+
+                        progressPercentage,
+
                     }}
                 />
 
-            </main>
+            </div>
 
         </div>
+
     );
+
 }
 
 export default Layout;
